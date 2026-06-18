@@ -51,11 +51,13 @@ st.set_page_config(
 # ─────────────────────────────────────────────
 st.markdown("""
 <style>
-    /* App background */
-    .stApp { background-color: #0f0f1a; }
+    /* ── DARK MODE ── */
+    [data-theme="dark"] .stApp,
+    .stApp {
+        background-color: #0f0f1a;
+    }
 
-    /* User chat bubble */
-    .user-bubble {
+    [data-theme="dark"] .user-bubble {
         background: #2d2dff22;
         border: 1px solid #2d2dff66;
         border-radius: 16px 16px 4px 16px;
@@ -65,8 +67,7 @@ st.markdown("""
         text-align: right;
     }
 
-    /* AI chat bubble */
-    .ai-bubble {
+    [data-theme="dark"] .ai-bubble {
         background: #1a1a2e;
         border: 1px solid #444466;
         border-radius: 16px 16px 16px 4px;
@@ -75,13 +76,36 @@ st.markdown("""
         color: #e0e0e0;
     }
 
-    /* Tab styling */
+    /* ── LIGHT MODE ── */
+    [data-theme="light"] .stApp {
+        background-color: #ffffff;
+    }
+
+    [data-theme="light"] .user-bubble {
+        background: #ededff;
+        border: 1px solid #2d2dff44;
+        border-radius: 16px 16px 4px 16px;
+        padding: 12px 16px;
+        margin: 8px 0;
+        color: #1a1a2e;
+        text-align: right;
+    }
+
+    [data-theme="light"] .ai-bubble {
+        background: #f4f4fb;
+        border: 1px solid #ccccdd;
+        border-radius: 16px 16px 16px 4px;
+        padding: 12px 16px;
+        margin: 8px 0;
+        color: #111122;
+    }
+
+    /* ── SHARED (both modes) ── */
     .stTabs [data-baseweb="tab"] {
         font-size: 16px;
         padding: 10px 24px;
     }
 
-    /* Button */
     .stButton > button {
         background: linear-gradient(135deg, #2d2dff, #8800ff);
         color: white;
